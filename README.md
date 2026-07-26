@@ -1,0 +1,107 @@
+# 🎀 My Birthday Registry
+
+A cozy, scrapbook-style birthday gift registry. Friends can reserve a
+gift so no two people buy the same thing — no accounts needed, and no
+one else ever sees who reserved what.
+
+Built with Next.js (App Router), Tailwind CSS, and Firebase — 100% free
+to run on the free tiers of Firebase (Spark plan) and Vercel (Hobby plan).
+
+## 1. Install dependencies
+
+```bash
+npm install
+```
+
+## 2. Create a free Firebase project
+
+1. Go to https://console.firebase.google.com → **Add project** (free, no credit card).
+2. In the project, go to **Build → Firestore Database → Create database** (start in production mode).
+3. Go to **Build → Authentication → Sign-in method** → enable **Google**.
+4. Go to **Project settings → General → Your apps → Add app → Web**, copy the config values.
+
+## 3. Configure environment variables
+
+```bash
+cp .env.local.example .env.local
+```
+
+Fill in the Firebase config values, your birthday date, and the email
+address(es) that should have admin access (must match a Google account
+you'll sign in with).
+
+## 4. Lock down Firestore with the included security rules
+
+Open `firestore.rules`, replace `REPLACE_WITH_YOUR_ADMIN_EMAIL@example.com`
+with your real admin email, then in the Firebase console go to
+**Firestore Database → Rules** and paste the contents of `firestore.rules`
+in, then **Publish**.
+
+These rules are what actually make reservations safe and atomic — they
+only allow a public (logged-out) visitor to flip a gift from
+`reserved: false` to `reserved: true`, and nothing else. Everything else
+(adding/editing/deleting gifts, admin "force unreserve") requires you to
+be signed in as an allow-listed admin email.
+
+## 5. Run it locally
+
+```bash
+npm run dev
+```
+
+Visit `http://localhost:3000`. Until you've added gifts in Firestore,
+the wishlist section falls back to the sample gifts in
+`data/gifts.sample.js` so the page still looks complete.
+
+## 6. Add your real gifts
+
+Go to `http://localhost:3000/admin/login`, sign in with your admin
+Google account, and use **+ add a gift** to add each item. Feel free to
+copy values out of `data/gifts.sample.js` as a starting template.
+
+## 7. Deploy for free on Vercel
+
+1. Push this project to a GitHub repo.
+2. Go to https://vercel.com → **Add New Project** → import the repo.
+3. Add the same environment variables from `.env.local` in the Vercel
+   project settings.
+4. Deploy. That's it — Vercel's Hobby plan and Firebase's Spark plan are
+   both free.
+
+## How the reservation logic works
+
+- `lib/gifts.js` → `reserveGift()` uses a Firestore **transaction**: it
+  re-reads the gift doc and only commits the reservation if it's still
+  unreserved. If two people click "gift this" on the same item at
+  nearly the same moment, only one transaction succeeds — the other
+  gets a friendly "someone just claimed this" error and the UI refreshes.
+- A random `reservationToken` is generated per reservation and saved to
+  the reserver's `localStorage` (never shown to other visitors). This
+  lets a future "undo my reservation" feature work without accounts —
+  see `unreserveGiftWithToken()`.
+- Public reads never expose `reservationToken`, and Firestore rules
+  prevent anyone but an admin from reading who's behind a reservation
+  in the first place, since names/emails are never stored at all.
+
+## Project structure
+
+```
+app/
+  page.js              → home page (assembles all sections)
+  admin/page.js         → admin dashboard (protected)
+  admin/login/page.js   → admin Google sign-in
+components/             → UI building blocks (Hero, WishlistGrid, GiftCard, ...)
+components/admin/       → admin-only components (GiftForm)
+lib/firebase.js         → Firebase app/auth/firestore init
+lib/gifts.js            → all gift read/write logic incl. the reservation transaction
+data/gifts.sample.js    → fallback + starter data
+firestore.rules         → security rules enforcing safe, anonymous reservations
+```
+
+## Customizing the look
+
+- Colors & fonts live in `tailwind.config.js` (`blush`, `lilac`, `butter`, `sage`).
+- The hero illustration is currently an emoji placeholder in
+  `components/Hero.js` — swap it for real artwork by adding an image to
+  `public/images/` and rendering it with `next/image`.
+- Section order is controlled entirely in `app/page.js`.

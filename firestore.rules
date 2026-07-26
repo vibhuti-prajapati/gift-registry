@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /gifts/{giftId} {
+      // Anyone can read gift info (title, price, reserved status, etc.)
+      allow read: if true;
+
+      // Public visitors may ONLY flip `reserved: false -> true` and set
+      // reservedAt + reservationToken. They cannot touch title, price,
+      // description, etc. This is what makes reservation "safe" even
+      // though there's no login — the rest of the document is locked.
+      allow update: if request.auth == null
+        && resource.data.reserved == false
+        && request.resource.data.reserved == true
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['reserved', 'reservedAt', 'reservationToken']);
+
+      // Creating, deleting, or any other update (including admin
+      // "force unreserve") requires an authenticated admin.
+      allow create, delete: if request.auth != null
+        && request.auth.token.email in ['REPLACE_WITH_YOUR_ADMIN_EMAIL@example.com'];
+
+      allow update: if request.auth != null
+        && request.auth.token.email in ['REPLACE_WITH_YOUR_ADMIN_EMAIL@example.com'];
+    }
+  }
+}

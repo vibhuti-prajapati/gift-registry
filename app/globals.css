@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fff8ee;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(244, 101, 127, 0.06) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: var(--font-baloo);
+  }
+
+  /* Little strip of "washi tape" used on polaroid photos & sticky notes */
+  .washi-tape {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-4deg);
+    width: 90px;
+    height: 28px;
+    background: rgba(196, 180, 242, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .scalloped-top {
+    -webkit-mask-image: radial-gradient(circle at 10px 0, transparent 9px, black 10px);
+    -webkit-mask-size: 20px 20px;
+    -webkit-mask-repeat: repeat-x;
+    -webkit-mask-position: top;
+  }
+
+  .text-outline-white {
+    text-shadow:
+      -2px -2px 0 #fff,
+      2px -2px 0 #fff,
+      -2px 2px 0 #fff,
+      2px 2px 0 #fff;
+  }
+}
