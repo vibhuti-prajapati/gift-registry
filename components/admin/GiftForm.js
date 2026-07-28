@@ -10,9 +10,10 @@ const EMPTY_GIFT = {
   reason: '',
   description: '',
   features: '',
-  purchaseLinks: '', // newline-separated "Label | URL"
   images: '', // newline-separated URLs
 };
+
+const EMPTY_LINK = { label: '', url: '' };
 
 function parseLines(text) {
   return text
@@ -28,22 +29,39 @@ export default function GiftForm({ initialGift, onSubmit, onCancel }) {
       ...initialGift,
       features: (initialGift.features || []).join('\n'),
       images: (initialGift.images || []).join('\n'),
-      purchaseLinks: (initialGift.purchaseLinks || [])
-        .map((l) => `${l.label} | ${l.url}`)
-        .join('\n'),
     };
+  });
+
+  const [purchaseLinks, setPurchaseLinks] = useState(() => {
+    if (initialGift?.purchaseLinks?.length) return initialGift.purchaseLinks;
+    return [{ ...EMPTY_LINK }];
   });
 
   function update(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }));
   }
 
+  function updateLink(index, field, value) {
+    setPurchaseLinks((prev) =>
+      prev.map((link, i) => (i === index ? { ...link, [field]: value } : link))
+    );
+  }
+
+  function addLink() {
+    setPurchaseLinks((prev) => [...prev, { ...EMPTY_LINK }]);
+  }
+
+  function removeLink(index) {
+    setPurchaseLinks((prev) => prev.filter((_, i) => i !== index));
+  }
+
   function handleSubmit(e) {
     e.preventDefault();
-    const purchaseLinks = parseLines(form.purchaseLinks).map((line) => {
-      const [label, url] = line.split('|').map((s) => s.trim());
-      return { label: label || 'buy', url: url || label };
-    });
+
+    const cleanedLinks = purchaseLinks
+      .map((link) => ({ label: link.label.trim(), url: link.url.trim() }))
+      .filter((link) => link.url) // drop empty rows
+      .map((link) => ({ label: link.label || 'buy', url: link.url }));
 
     onSubmit({
       title: form.title,
@@ -54,7 +72,7 @@ export default function GiftForm({ initialGift, onSubmit, onCancel }) {
       description: form.description,
       features: parseLines(form.features),
       images: parseLines(form.images),
-      purchaseLinks,
+      purchaseLinks: cleanedLinks,
     });
   }
 
@@ -114,13 +132,47 @@ export default function GiftForm({ initialGift, onSubmit, onCancel }) {
         className="w-full rounded-xl border border-blush-100 px-3 py-2 text-sm"
       />
 
-      <textarea
-        placeholder={'Purchase links, one per line as: Label | https://...'}
-        value={form.purchaseLinks}
-        onChange={(e) => update('purchaseLinks', e.target.value)}
-        rows={2}
-        className="w-full rounded-xl border border-blush-100 px-3 py-2 text-sm"
-      />
+      {/* Purchase links: each is a labeled link (e.g. "Amazon" -> a URL),
+          shown as its own row so no one has to remember a "Label | URL"
+          text convention. */}
+      <div>
+        <p className="mb-2 text-xs font-medium text-[#8a7669]">Purchase links</p>
+        <div className="space-y-2">
+          {purchaseLinks.map((link, i) => (
+            <div key={i} className="flex gap-2">
+              <input
+                placeholder="Label (e.g. Amazon)"
+                value={link.label}
+                onChange={(e) => updateLink(i, 'label', e.target.value)}
+                className="w-32 flex-shrink-0 rounded-xl border border-blush-100 px-3 py-2 text-sm"
+              />
+              <input
+                placeholder="https://..."
+                value={link.url}
+                onChange={(e) => updateLink(i, 'url', e.target.value)}
+                className="flex-1 rounded-xl border border-blush-100 px-3 py-2 text-sm"
+              />
+              {purchaseLinks.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => removeLink(i)}
+                  aria-label="remove link"
+                  className="rounded-xl border border-blush-100 px-3 text-sm text-[#a08d80] hover:text-blush-500"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={addLink}
+          className="mt-2 rounded-full border border-blush-200 px-3 py-1.5 text-xs text-blush-500 hover:bg-blush-50"
+        >
+          + add another link
+        </button>
+      </div>
 
       <textarea
         placeholder={'Image URLs, one per line'}
