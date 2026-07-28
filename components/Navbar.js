@@ -1,5 +1,7 @@
 'use client';
 
+import { useGuestAuth } from '@/lib/useGuestAuth';
+
 const LINKS = [
   { href: '#home', label: 'home' },
   { href: '#about', label: 'about me' },
@@ -9,6 +11,8 @@ const LINKS = [
 ];
 
 export default function Navbar() {
+  const { user, signIn, signOutGuest } = useGuestAuth();
+
   return (
     <header className="relative z-20 flex items-center justify-between px-6 py-5 md:px-12">
       <span className="font-heading text-lg text-blush-500">🎀</span>
@@ -25,7 +29,22 @@ export default function Navbar() {
         ))}
       </nav>
 
-      <span className="text-lg">💗</span>
+      {user ? (
+        <button
+          onClick={signOutGuest}
+          className="rounded-full bg-white/70 px-4 py-1.5 text-xs text-[#8a7669] shadow-soft"
+          title="Sign out"
+        >
+          hi, {user.displayName?.split(' ')[0] || 'friend'} 👋
+        </button>
+      ) : (
+        <button
+          onClick={signIn}
+          className="rounded-full bg-white/70 px-4 py-1.5 text-xs text-[#8a7669] shadow-soft hover:text-blush-500"
+        >
+          sign in
+        </button>
+      )}
     </header>
   );
 }

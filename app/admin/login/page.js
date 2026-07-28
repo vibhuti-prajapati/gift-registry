@@ -12,6 +12,10 @@ export default function AdminLoginPage() {
 
   async function handleSignIn() {
     setError('');
+    if (!auth) {
+      setError('Firebase is not configured yet — check your .env.local file and restart the dev server.');
+      return;
+    }
     setLoading(true);
     try {
       const result = await signInWithPopup(auth, googleProvider);

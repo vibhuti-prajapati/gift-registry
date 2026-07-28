@@ -68,20 +68,32 @@ copy values out of `data/gifts.sample.js` as a starting template.
 4. Deploy. That's it — Vercel's Hobby plan and Firebase's Spark plan are
    both free.
 
-## How the reservation logic works
+## How reserving & unreserving works
 
-- `lib/gifts.js` → `reserveGift()` uses a Firestore **transaction**: it
-  re-reads the gift doc and only commits the reservation if it's still
-  unreserved. If two people click "gift this" on the same item at
-  nearly the same moment, only one transaction succeeds — the other
-  gets a friendly "someone just claimed this" error and the UI refreshes.
-- A random `reservationToken` is generated per reservation and saved to
-  the reserver's `localStorage` (never shown to other visitors). This
-  lets a future "undo my reservation" feature work without accounts —
-  see `unreserveGiftWithToken()`.
-- Public reads never expose `reservationToken`, and Firestore rules
-  prevent anyone but an admin from reading who's behind a reservation
-  in the first place, since names/emails are never stored at all.
+- Guests sign in with **Google** (any Google account — this is separate
+  from the admin allow-list) before reserving or unreserving a gift.
+  Clicking "gift this" while signed out triggers the Google sign-in
+  popup automatically, then completes the reservation.
+- `lib/gifts.js` → `reserveGift()` uses a Firestore **transaction**
+  across two documents: it flips `gifts/{id}.reserved` to `true` and
+  creates a `reservations/{id}` doc recording *only* the guest's uid.
+  If two guests click "gift this" on the same item at nearly the same
+  moment, only one transaction succeeds — the other gets a friendly
+  "someone just claimed this" error and the UI refreshes.
+- `unreserveGift()` only succeeds if the signed-in guest's uid matches
+  the `reservedBy` field on that gift's reservation doc — enforced by
+  `firestore.rules`, not just the UI, so it can't be bypassed.
+- **Nobody can see who reserved a gift** — not other guests, and not
+  you as the admin. The `reservations` collection is structured so a
+  document is only readable by the exact account that created it
+  (`firestore.rules` → `allow get: if resource.data.reservedBy ==
+  request.auth.uid`). The `gifts` collection never stores an identity
+  at all. This is what keeps the surprise intact while still letting
+  someone undo their own reservation later, from any device.
+- As admin, you can still **force-unreserve** a gift from the
+  dashboard if needed (e.g. someone's plans changed and they can't
+  come back to undo it themselves) — this clears the reservation
+  without ever reading who made it.
 
 ## Project structure
 

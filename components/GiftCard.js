@@ -13,15 +13,22 @@ function formatPrice(price) {
   }).format(price);
 }
 
-export default function GiftCard({ gift, index, onReserve }) {
-  const [isReserving, setIsReserving] = useState(false);
+export default function GiftCard({ gift, index, isMine, onReserve, onUnreserve }) {
+  const [isBusy, setIsBusy] = useState(false);
   const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
 
-  async function handleClick() {
-    if (gift.reserved || isReserving) return;
-    setIsReserving(true);
+  async function handleReserveClick() {
+    if (gift.reserved || isBusy) return;
+    setIsBusy(true);
     await onReserve(gift.id);
-    setIsReserving(false);
+    setIsBusy(false);
+  }
+
+  async function handleUnreserveClick() {
+    if (isBusy) return;
+    setIsBusy(true);
+    await onUnreserve(gift.id);
+    setIsBusy(false);
   }
 
   return (
@@ -41,7 +48,7 @@ export default function GiftCard({ gift, index, onReserve }) {
 
         {gift.reserved && (
           <span className="absolute right-2 top-2 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-blush-500 shadow-soft">
-            reserved 🎀
+            {isMine ? 'reserved by you 🎀' : 'reserved 🎀'}
           </span>
         )}
       </div>
@@ -52,18 +59,28 @@ export default function GiftCard({ gift, index, onReserve }) {
       <p className="mt-1 font-heading text-sm text-blush-500">{formatPrice(gift.price)}</p>
       <p className="mt-1 text-xs leading-relaxed text-[#a08d80]">{gift.reason}</p>
 
-      <button
-        onClick={handleClick}
-        disabled={gift.reserved || isReserving}
-        className={`mt-4 w-full rounded-full py-2 text-center font-heading text-sm transition
-          ${
-            gift.reserved
-              ? 'cursor-not-allowed bg-[#f1e9e2] text-[#b3a297]'
-              : 'bg-blush-100 text-blush-600 hover:bg-blush-200'
-          }`}
-      >
-        {gift.reserved ? 'already gifted 🎀' : isReserving ? 'reserving…' : 'gift this 🎁'}
-      </button>
+      {gift.reserved && isMine ? (
+        <button
+          onClick={handleUnreserveClick}
+          disabled={isBusy}
+          className="mt-4 w-full rounded-full border border-blush-200 bg-white py-2 text-center font-heading text-sm text-blush-500 transition hover:bg-blush-50"
+        >
+          {isBusy ? 'undoing…' : 'undo reservation'}
+        </button>
+      ) : (
+        <button
+          onClick={handleReserveClick}
+          disabled={gift.reserved || isBusy}
+          className={`mt-4 w-full rounded-full py-2 text-center font-heading text-sm transition
+            ${
+              gift.reserved
+                ? 'cursor-not-allowed bg-[#f1e9e2] text-[#b3a297]'
+                : 'bg-blush-100 text-blush-600 hover:bg-blush-200'
+            }`}
+        >
+          {gift.reserved ? 'already gifted 🎀' : isBusy ? 'reserving…' : 'gift this 🎁'}
+        </button>
+      )}
     </div>
   );
 }

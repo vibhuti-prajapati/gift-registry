@@ -22,6 +22,10 @@ export default function AdminDashboard() {
   const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
+    if (!auth) {
+      setCheckingAuth(false);
+      return;
+    }
     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
       if (!firebaseUser || !isAdminEmail(firebaseUser.email)) {
         router.replace('/admin/login');
@@ -42,7 +46,6 @@ export default function AdminDashboard() {
     try {
       setGifts(await getGifts());
     } catch (err) {
-      console.log(err);
       setLoadError('Could not load gifts. Have you set up Firestore + .env.local yet?');
     }
   }
@@ -70,6 +73,15 @@ export default function AdminDashboard() {
 
   if (checkingAuth) {
     return <p className="p-10 text-center text-sm text-[#a08d80]">checking login…</p>;
+  }
+
+  if (!auth) {
+    return (
+      <p className="p-10 text-center text-sm text-blush-600">
+        Firebase isn't configured yet — fill in .env.local (see .env.local.example)
+        and restart the dev server.
+      </p>
+    );
   }
 
   return (
