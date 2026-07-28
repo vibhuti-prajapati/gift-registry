@@ -12,6 +12,7 @@ import {
   adminUnreserveGift,
 } from '@/lib/gifts';
 import GiftForm from '@/components/admin/GiftForm';
+import ConfirmDialog from '@/components/ConfirmDialog';
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -20,6 +21,7 @@ export default function AdminDashboard() {
   const [gifts, setGifts] = useState([]);
   const [editingGift, setEditingGift] = useState(null); // null = not editing, 'new' = adding
   const [loadError, setLoadError] = useState('');
+  const [confirmingSignOut, setConfirmingSignOut] = useState(false);
 
   useEffect(() => {
     if (!auth) {
@@ -89,12 +91,25 @@ export default function AdminDashboard() {
       <div className="mb-6 flex items-center justify-between">
         <h1 className="font-heading text-2xl text-[#5b4a42]">🎀 admin dashboard</h1>
         <button
-          onClick={() => signOut(auth).then(() => router.push('/admin/login'))}
+          onClick={() => setConfirmingSignOut(true)}
           className="rounded-full border border-blush-200 px-4 py-2 text-sm text-[#8a7669]"
         >
           sign out
         </button>
       </div>
+
+      <ConfirmDialog
+        open={confirmingSignOut}
+        title="sign out of admin?"
+        message="you'll need to sign back in to manage the registry."
+        confirmLabel="sign out"
+        onCancel={() => setConfirmingSignOut(false)}
+        onConfirm={() => {
+          setConfirmingSignOut(false);
+          signOut(auth).then(() => router.push('/admin/login'));
+        }}
+      />
+
 
       {loadError && <p className="mb-4 text-sm text-blush-600">{loadError}</p>}
 

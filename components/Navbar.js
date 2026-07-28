@@ -1,6 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import { useGuestAuth } from '@/lib/useGuestAuth';
+import ConfirmDialog from './ConfirmDialog';
 
 const LINKS = [
   { href: '#home', label: 'home' },
@@ -12,6 +14,7 @@ const LINKS = [
 
 export default function Navbar() {
   const { user, signIn, signOutGuest } = useGuestAuth();
+  const [confirmingSignOut, setConfirmingSignOut] = useState(false);
 
   return (
     <header className="relative z-20 flex items-center justify-between px-6 py-5 md:px-12">
@@ -31,7 +34,7 @@ export default function Navbar() {
 
       {user ? (
         <button
-          onClick={signOutGuest}
+          onClick={() => setConfirmingSignOut(true)}
           className="rounded-full bg-white/70 px-4 py-1.5 text-xs text-[#8a7669] shadow-soft"
           title="Sign out"
         >
@@ -45,6 +48,18 @@ export default function Navbar() {
           sign in
         </button>
       )}
+
+      <ConfirmDialog
+        open={confirmingSignOut}
+        title="sign out?"
+        message="you can always sign back in to manage your reservation later 💗"
+        confirmLabel="sign out"
+        onCancel={() => setConfirmingSignOut(false)}
+        onConfirm={() => {
+          setConfirmingSignOut(false);
+          signOutGuest();
+        }}
+      />
     </header>
   );
 }

@@ -13,18 +13,20 @@ function formatPrice(price) {
   }).format(price);
 }
 
-export default function GiftCard({ gift, index, isMine, onReserve, onUnreserve }) {
+export default function GiftCard({ gift, index, isMine, onReserve, onUnreserve, onOpenDetails }) {
   const [isBusy, setIsBusy] = useState(false);
   const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
 
-  async function handleReserveClick() {
+  async function handleReserveClick(e) {
+    e.stopPropagation(); // don't also open the details modal
     if (gift.reserved || isBusy) return;
     setIsBusy(true);
     await onReserve(gift.id);
     setIsBusy(false);
   }
 
-  async function handleUnreserveClick() {
+  async function handleUnreserveClick(e) {
+    e.stopPropagation();
     if (isBusy) return;
     setIsBusy(true);
     await onUnreserve(gift.id);
@@ -32,7 +34,13 @@ export default function GiftCard({ gift, index, isMine, onReserve, onUnreserve }
   }
 
   return (
-    <div className="flex flex-col rounded-3xl border border-blush-100 bg-white p-4 shadow-soft transition hover:-translate-y-1 hover:shadow-cute">
+    <div
+      onClick={onOpenDetails}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => e.key === 'Enter' && onOpenDetails()}
+      className="flex cursor-pointer flex-col rounded-3xl border border-blush-100 bg-white p-4 shadow-soft transition hover:-translate-y-1 hover:shadow-cute"
+    >
       <div className={`relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-2xl ${accent}`}>
         {gift.images?.[0] ? (
           <Image
