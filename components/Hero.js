@@ -1,5 +1,6 @@
 import CountdownTimer from './CountdownTimer';
 import Decorations from './Decorations';
+import ImageOrEmoji from './ImageOrEmoji';
 
 export default function Hero() {
   return (
@@ -44,15 +45,38 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Illustration placeholder — swap the emoji scene below for real
-            artwork by dropping an image into /public/images/hero.png and
-            rendering it with next/image instead. */}
-        <div className="relative flex h-72 items-center justify-center rounded-4xl bg-white/50 md:h-96">
-          <div className="absolute right-6 top-2 animate-float text-5xl">🎈</div>
-          <div className="absolute left-4 top-10 text-4xl">🐰</div>
-          <div className="text-8xl">🧸</div>
-          <div className="absolute bottom-6 right-10 text-5xl">🐥</div>
-          <div className="absolute bottom-16 left-1/2 -translate-x-1/2 text-6xl">🎂</div>
+        {/* Photo + decorative stickers.
+            - Main photo: /public/images/hero-photo.jpg
+            - Stickers (optional): /public/images/hero-cake.png,
+              hero-duck.png, hero-balloon.png, hero-bunny.png
+            Until each file exists, it gracefully shows the matching
+            emoji instead — nothing to configure, just drop files in. */}
+        <div className="relative flex h-80 items-center justify-center md:h-[26rem]">
+          <div className="relative h-64 w-64 overflow-hidden rounded-[2.5rem] border-4 border-white shadow-cute md:h-80 md:w-80">
+            <ImageOrEmoji
+              src="/images/hero-photo.jpg"
+              alt="Me"
+              emoji="🧸"
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          <div className="absolute right-2 top-0 h-16 w-16 animate-float md:right-6">
+            <ImageOrEmoji src="/images/hero-balloon.png" alt="balloon" emoji="🎈" width={64} height={64} className="object-contain" />
+          </div>
+
+          <div className="absolute -left-2 top-10 h-16 w-16 md:left-2">
+            <ImageOrEmoji src="/images/hero-bunny.png" alt="bunny" emoji="🐰" width={64} height={64} className="object-contain" />
+          </div>
+
+          <div className="absolute -bottom-2 right-4 h-16 w-16 md:bottom-2 md:right-10">
+            <ImageOrEmoji src="/images/hero-duck.png" alt="duck" emoji="🐥" width={64} height={64} className="object-contain" />
+          </div>
+
+          <div className="absolute -bottom-6 left-1/2 h-20 w-20 -translate-x-1/2">
+            <ImageOrEmoji src="/images/hero-cake.png" alt="cake" emoji="🎂" width={80} height={80} className="object-contain" />
+          </div>
         </div>
       </div>
     </section>

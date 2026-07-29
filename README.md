@@ -68,6 +68,30 @@ copy values out of `data/gifts.sample.js` as a starting template.
 4. Deploy. That's it — Vercel's Hobby plan and Firebase's Spark plan are
    both free.
 
+## Personalizing the site (photos & content)
+
+Everything currently shown is placeholder — drop your own files into
+`public/images/` with these exact names and they'll appear automatically
+(no code changes needed). Anything you don't provide yet just falls
+back to a matching emoji, so nothing breaks in the meantime.
+
+| File | Used for | Suggested size |
+|---|---|---|
+| `public/images/hero-photo.jpg` | Your photo in the hero section | square-ish, 800×800+ |
+| `public/images/about-photo.jpg` | Polaroid photo in About Me | square-ish, 800×800+ |
+| `public/images/hero-cake.png` | Cake sticker in hero | transparent PNG, ~200×200 |
+| `public/images/hero-duck.png` | Duck sticker in hero | transparent PNG, ~200×200 |
+| `public/images/hero-balloon.png` | Balloon sticker in hero | transparent PNG, ~200×200 |
+| `public/images/hero-bunny.png` | Bunny sticker in hero | transparent PNG, ~200×200 |
+| `public/images/how-it-works/browse.png` | "browse" step icon | transparent PNG, ~120×120 |
+| `public/images/how-it-works/pick.png` | "pick one" step icon | transparent PNG, ~120×120 |
+| `public/images/how-it-works/buy.png` | "buy it your way" step icon | transparent PNG, ~120×120 |
+| `public/images/how-it-works/done.png` | "that's it!" step icon | transparent PNG, ~120×120 |
+| `public/images/footer-duck.png` | Duck in "can't find a gift?" section | transparent PNG, ~120×120 |
+
+Bio text, the "things i love" list, and the birthday note live as plain
+constants at the top of `components/AboutMe.js` — edit them directly.
+
 ## How reserving & unreserving works
 
 - Guests sign in with **Google** (any Google account — this is separate
