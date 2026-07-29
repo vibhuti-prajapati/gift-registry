@@ -10,7 +10,6 @@ const THINGS_I_LOVE = [
   'trying new art styles',
   'spicy food 🌶️',
   'music, always',
-  'chasing gains at the gym',
   'collapsing after work'
 ];
 
