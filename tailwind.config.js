@@ -63,11 +63,16 @@ module.exports = {
           '0%': { transform: 'scale(0.8)', opacity: 0 },
           '100%': { transform: 'scale(1)', opacity: 1 },
         },
+        swipeHint: {
+          '0%, 100%': { transform: 'translateX(0) rotate(3deg)' },
+          '50%': { transform: 'translateX(6px) rotate(3deg)' },
+        },
       },
       animation: {
         wiggle: 'wiggle 1.2s ease-in-out infinite',
         float: 'float 4s ease-in-out infinite',
         popIn: 'popIn 0.25s ease-out',
+        swipeHint: 'swipeHint 1.4s ease-in-out infinite',
       },
     },
   },
