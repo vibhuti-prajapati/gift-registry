@@ -1,5 +1,5 @@
 'use client';
-
+import Image from "next/image";
 function formatPrice(price) {
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -21,8 +21,17 @@ export default function GiftDetailModal({ gift, isMine, isBusy, onClose, onReser
         className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-4xl bg-white p-6 shadow-cute animate-popIn md:rounded-4xl"
       >
         <div className="mb-4 flex items-start justify-between">
-          <div className="flex h-24 w-24 flex-shrink-0 items-center justify-center rounded-2xl bg-blush-100 text-4xl">
-            🎁
+<div className="relative flex h-24 w-24 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-blush-100">            {gift.images?.[0] ? (
+                      <Image
+                        src={gift.images[0]}
+                        alt={gift.title}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 50vw, 20vw"
+                      />
+                    ) : (
+                      <span className="text-4xl">🎁</span>
+                    )}
           </div>
           <button
             onClick={onClose}

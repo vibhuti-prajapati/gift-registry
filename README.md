@@ -78,7 +78,7 @@ back to a matching emoji, so nothing breaks in the meantime.
 | File | Used for | Suggested size |
 |---|---|---|
 | `public/images/hero-photo.jpg` | Your photo in the hero section | square-ish, 800×800+ |
-| `public/images/about-photo.jpg` | Polaroid photo in About Me | square-ish, 800×800+ |
+| `public/images/about-photo-1.jpg`, `about-photo-2.jpg`, `about-photo-3.jpg` | Draggable photo stack in About Me — add/remove entries in `ABOUT_PHOTOS` in `components/AboutMe.js` | square-ish, 800×800+ |
 | `public/images/hero-cake.png` | Cake sticker in hero | transparent PNG, ~200×200 |
 | `public/images/hero-duck.png` | Duck sticker in hero | transparent PNG, ~200×200 |
 | `public/images/hero-balloon.png` | Balloon sticker in hero | transparent PNG, ~200×200 |
@@ -91,6 +91,11 @@ back to a matching emoji, so nothing breaks in the meantime.
 
 Bio text, the "things i love" list, and the birthday note live as plain
 constants at the top of `components/AboutMe.js` — edit them directly.
+
+The polaroid in About Me is an interactive stack (drag a photo away, or
+click it, to cycle to the next one) built with `components/Stack.js`
+from React Bits, powered by the `motion` package already listed in
+`package.json` — just run `npm install` and it's ready.
 
 ## How reserving & unreserving works
 

@@ -1,10 +1,10 @@
 import ImageOrEmoji from './ImageOrEmoji';
 
 const STEPS = [
-  { image: '/images/how-it-works/browse.png', emoji: '👀', title: 'browse', text: 'take a peek at my wishlist below' },
+  { image: '/images/how-it-works/browse.png', emoji: '👀', title: 'browse', text: 'take a peek at my wishlist' },
   { image: '/images/how-it-works/pick.png', emoji: '🎁', title: 'pick one', text: "tap \u201cgift this\u201d on whatever speaks to you" },
   { image: '/images/how-it-works/buy.png', emoji: '🛍️', title: 'buy it your way', text: 'use any of the purchase links, or find it yourself' },
-  { image: '/images/how-it-works/done.png', emoji: '🎀', title: "that's it!", text: 'no accounts, no sign-ups — just pure gifting magic' },
+  { image: '/images/how-it-works/done.png', emoji: '🎀', title: "that's it!", text: 'just pure gifting magic' },
 ];
 
 export default function HowItWorks() {

@@ -13,7 +13,14 @@ export default function ImageOrEmoji({ src, alt, emoji, fill, width, height, cla
   const [failed, setFailed] = useState(false);
 
   if (failed || !src) {
-    return <span className={className} style={{ fontSize: width ? width * 0.6 : undefined }}>{emoji}</span>;
+    return (
+      <span
+        className={`flex items-center justify-center ${fill ? 'absolute inset-0' : ''} ${className}`}
+        style={{ fontSize: fill ? '3.5rem' : width ? width * 0.6 : undefined }}
+      >
+        {emoji}
+      </span>
+    );
   }
 
   return (
