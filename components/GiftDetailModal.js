@@ -73,7 +73,7 @@ export default function GiftDetailModal({ gift, isMine, isBusy, onClose, onReser
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-blush-200 px-3 py-1.5 text-xs text-blush-500 hover:bg-blush-50"
+                  className="rounded-full border border-yellow-200 hover:border-blue-200 px-3 py-1.5 text-xs bg-yellow-200 text-blue-500 hover:text-blue-500 hover:bg-blue-50"
                 >
                   {link.label} ↗
                 </a>

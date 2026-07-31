@@ -37,6 +37,9 @@ module.exports = {
           100: '#EAF3EA',
           300: '#BFDFC2',
         },
+        blue:{
+          500:'#001d84',
+        }
       },
       fontFamily: {
         heading: ['var(--font-baloo)', 'ui-rounded', 'sans-serif'],

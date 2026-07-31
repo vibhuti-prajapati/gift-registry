@@ -55,7 +55,7 @@ export default function AboutMe() {
 
           {/* Cute nudge so people realize the stack is draggable */}
           <div className="absolute -right-8 top-8 z-10 flex flex-col items-center gap-0.5 animate-swipeHint">
-            <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-heading text-blush-500 shadow-soft">
+            <span className="rounded-full bg-blush-500 px-2.5 py-1 text-[11px] font-heading text-white shadow-soft">
               drag me!
             </span>
             <span className="text-lg">👈</span>
