@@ -5,8 +5,10 @@ import GiftCard from './GiftCard';
 import GiftDetailModal from './GiftDetailModal';
 import FilterSortBar from './FilterSortBar';
 import Toast from './Toast';
+import ThankYouOverlay from './ThankYouOverlay';
 import { getGifts, reserveGift, unreserveGift, isReservedByMe } from '@/lib/gifts';
 import { useGuestAuth } from '@/lib/useGuestAuth';
+import { fireConfetti } from '@/lib/confetti';
 import { sampleGifts } from '@/data/gifts.sample';
 
 export default function WishlistGrid() {
@@ -16,6 +18,7 @@ export default function WishlistGrid() {
   const [toast, setToast] = useState(null);
   const [selectedGiftId, setSelectedGiftId] = useState(null);
   const [isBusy, setIsBusy] = useState(false);
+  const [thankYouGift, setThankYouGift] = useState(null); // gift title, or null when closed
 
   const [category, setCategory] = useState('all');
   const [status, setStatus] = useState('all');
@@ -96,9 +99,12 @@ export default function WishlistGrid() {
     setIsBusy(true);
     try {
       await reserveGift(giftId, currentUser.uid);
+      const reservedGift = gifts.find((g) => g.id === giftId);
       setGifts((prev) => prev.map((g) => (g.id === giftId ? { ...g, reserved: true } : g)));
       setMyReservations((prev) => ({ ...prev, [giftId]: true }));
-      setToast({ message: 'yay! this gift is reserved for you 🎀', tone: 'success' });
+      setSelectedGiftId(null); // close the details modal so the thank-you moment isn't stacked underneath it
+      fireConfetti();
+      setThankYouGift(reservedGift?.title || null);
     } catch (err) {
       setToast({ message: err.message || 'something went wrong, try again', tone: 'error' });
       getGifts().then(setGifts).catch(() => {});
@@ -181,6 +187,12 @@ export default function WishlistGrid() {
         onClose={() => setSelectedGiftId(null)}
         onReserve={() => handleReserve(selectedGiftId)}
         onUnreserve={() => handleUnreserve(selectedGiftId)}
+      />
+
+      <ThankYouOverlay
+        open={!!thankYouGift}
+        giftTitle={thankYouGift}
+        onClose={() => setThankYouGift(null)}
       />
 
       <Toast message={toast?.message} tone={toast?.tone} onClose={() => setToast(null)} />

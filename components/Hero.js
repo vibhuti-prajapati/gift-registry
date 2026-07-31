@@ -25,7 +25,7 @@ export default function Hero() {
           </h1>
 
           <span className="mt-5 inline-block -rotate-1 rounded-full bg-butter-300/70 px-4 py-1.5 font-heading text-sm text-[#7a5a1f]">
-            your gift, my happy! 💗
+            you gift, i grin! 💗
           </span>
 
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-[#8a7669]">

@@ -68,6 +68,19 @@ copy values out of `data/gifts.sample.js` as a starting template.
 4. Deploy. That's it — Vercel's Hobby plan and Firebase's Spark plan are
    both free.
 
+## Fun extras already wired in
+
+- **Confetti on reserve** (`lib/confetti.js`, uses `canvas-confetti`) —
+  fires the moment a reservation succeeds.
+- **Thank-you overlay** (`components/ThankYouOverlay.js`) — replaces
+  the plain toast after a successful reservation with a small "thank
+  you for making my birthday special 💗" moment.
+- **Link previews** — `app/opengraph-image.js` auto-generates a preview
+  card (used when the link is shared on WhatsApp/iMessage/etc.). Update
+  `metadataBase` in `app/layout.js` to your real deployed URL once you
+  have one, or swap in a static photo instead — see the comment at the
+  top of `opengraph-image.js`.
+
 ## Personalizing the site (photos & content)
 
 Everything currently shown is placeholder — drop your own files into

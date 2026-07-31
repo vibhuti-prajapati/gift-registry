@@ -14,8 +14,25 @@ const quicksand = Quicksand({
 });
 
 export const metadata = {
-  title: "My Birthday Registry 🎀",
-  description: 'Your gift, my happy! A little wishlist for my birthday.',
+  // TODO: replace with your real deployed URL once you have one (e.g.
+  // https://my-birthday-registry.vercel.app) — this is what lets the
+  // og:image resolve to an absolute URL when shared.
+  metadataBase: new URL('https://vibhuti-birthday-gift-registry.vercel.app/#registry'),
+  title: {
+    default: 'My Birthday Registry 🎀',
+    template: '%s · My Birthday Registry',
+  },
+  description: '🥹 gifts = happy me! Reserve something from my birthday wishlist 💗',
+  openGraph: {
+    title: 'My Birthday Registry 🎀',
+    description: '🥹 gifts = happy me! Reserve something from my birthday wishlist 💗',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'My Birthday Registry 🎀',
+    description: '🥹 gifts = happy me! Reserve something from my birthday wishlist 💗',
+  },
 };
 
 export default function RootLayout({ children }) {
